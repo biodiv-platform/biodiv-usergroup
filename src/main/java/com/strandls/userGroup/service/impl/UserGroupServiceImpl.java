@@ -1427,6 +1427,7 @@ public class UserGroupServiceImpl implements UserGroupSerivce {
 					ugCreateData.getLanguageId() != null ? ugCreateData.getLanguageId() : defaultLanguageId, new Date(),
 					ugCreateData.getShowGallery(), ugCreateData.getShowStats(), ugCreateData.getShowRecentObservation(),
 					ugCreateData.getShowGridMap(), ugCreateData.getShowPartners(), ugCreateData.getShowDesc(),
+					Objects.requireNonNullElse(ugCreateData.getShowGbifOccurrences(), true),
 					ugCreateData.getMediaToggle(), null, geometry);
 
 			userGroup = userGroupDao.save(userGroup);
@@ -1546,7 +1547,8 @@ public class UserGroupServiceImpl implements UserGroupSerivce {
 								translationData.get("name").toString(), ugEditData.getTheme(), ug.getVisitCount(),
 								ugEditData.getWebAddress(), Long.parseLong(translationData.get("language").toString()),
 								new Date(), ug.getShowGallery(), ug.getShowStats(), ug.getShowRecentObservations(),
-								ug.getShowGridMap(), ug.getShowPartners(), ug.getShowDesc(), ug.getMediaToggle(),
+								ug.getShowGridMap(), ug.getShowPartners(), ug.getShowDesc(),
+								ug.getShowGbifOccurrences(), ug.getMediaToggle(),
 								ug.getGroupId(), geometry);
 
 						userGroup = userGroupDao.update(userGroup);
@@ -1558,7 +1560,8 @@ public class UserGroupServiceImpl implements UserGroupSerivce {
 								translationData.get("name").toString(), ugEditData.getTheme(), ug.getVisitCount(),
 								ugEditData.getWebAddress(), Long.parseLong(translationData.get("language").toString()),
 								new Date(), ug.getShowGallery(), ug.getShowStats(), ug.getShowRecentObservations(),
-								ug.getShowGridMap(), ug.getShowPartners(), ug.getShowDesc(), ug.getMediaToggle(),
+								ug.getShowGridMap(), ug.getShowPartners(), ug.getShowDesc(),
+								ug.getShowGbifOccurrences(), ug.getMediaToggle(),
 								ug.getGroupId(), geometry);
 						userGroup = userGroupDao.save(userGroup);
 					}
@@ -2051,7 +2054,8 @@ public class UserGroupServiceImpl implements UserGroupSerivce {
 
 			GroupHomePageData result = new GroupHomePageData(userGroup.getShowGallery(), userGroup.getShowStats(),
 					userGroup.getShowRecentObservations(), userGroup.getShowGridMap(), userGroup.getShowPartners(),
-					userGroup.getShowDesc(), userGroup.getDescription(), stats, gallerySlider, miniGalleryConfig);
+					userGroup.getShowDesc(), Objects.requireNonNullElse(userGroup.getShowGbifOccurrences(), true),
+					userGroup.getDescription(), stats, gallerySlider, miniGalleryConfig);
 
 			return result;
 
@@ -2123,6 +2127,10 @@ public class UserGroupServiceImpl implements UserGroupSerivce {
 					userGroup.setShowPartners(editData.getShowPartners());
 					userGroup.setShowRecentObservations(editData.getShowRecentObservation());
 					userGroup.setShowStats(editData.getShowStats());
+					// kept when left out, so an older UI that does not send it does not clear it
+					if (editData.getShowGbifOccurrences() != null) {
+						userGroup.setShowGbifOccurrences(editData.getShowGbifOccurrences());
+					}
 					userGroup.setDescription(editData.getDescription());
 
 					userGroupDao.update(userGroup);

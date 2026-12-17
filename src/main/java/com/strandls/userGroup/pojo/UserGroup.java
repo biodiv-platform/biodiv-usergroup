@@ -53,6 +53,7 @@ public class UserGroup implements Serializable {
 	private Boolean showGridMap;
 	private Boolean showPartners;
 	private Boolean showDesc;
+	private Boolean showGbifOccurrences;
 	private List<Long> habitatIds;
 	private List<Long> speciesGroupIds;
 	private String mediaToggle;
@@ -92,13 +93,14 @@ public class UserGroup implements Serializable {
 	 * @param showGridMap
 	 * @param showPartners
 	 * @param showDesc
+	 * @param showGbifOccurrences GBIF occurrences on the homepage map
 	 */
 	public UserGroup(Long id, Boolean allow_members_to_make_species_call, Boolean allow_non_members_to_comment,
 			Boolean allow_obv_cross_posting, Boolean allowUserToJoin, String description, String domianName,
 			Date foundedOn, String homePage, String icon, Boolean isDeleted, String name, String theme, Long visitCount,
 			String webAddress, Long languageId, Date startDate, Boolean showGallery, Boolean showStats,
 			Boolean showRecentObservations, Boolean showGridMap, Boolean showPartners, Boolean showDesc,
-			String mediaToggle, Long groupId, Geometry spatialCoverage) {
+			Boolean showGbifOccurrences, String mediaToggle, Long groupId, Geometry spatialCoverage) {
 		super();
 		this.id = id;
 		this.allow_members_to_make_species_call = allow_members_to_make_species_call;
@@ -123,6 +125,7 @@ public class UserGroup implements Serializable {
 		this.showGridMap = showGridMap;
 		this.showPartners = showPartners;
 		this.showDesc = showDesc;
+		this.showGbifOccurrences = showGbifOccurrences;
 		this.mediaToggle = mediaToggle;
 		this.groupId = groupId;
 		this.spatialCoverage = spatialCoverage;
@@ -317,6 +320,15 @@ public class UserGroup implements Serializable {
 
 	public void setShowGridMap(Boolean showGridMap) {
 		this.showGridMap = showGridMap;
+	}
+
+	@Column(name = "show_gbif_occurrences", columnDefinition = "boolean default true")
+	public Boolean getShowGbifOccurrences() {
+		return showGbifOccurrences;
+	}
+
+	public void setShowGbifOccurrences(Boolean showGbifOccurrences) {
+		this.showGbifOccurrences = showGbifOccurrences;
 	}
 
 	@Column(name = "show_partners", columnDefinition = "boolean default true")

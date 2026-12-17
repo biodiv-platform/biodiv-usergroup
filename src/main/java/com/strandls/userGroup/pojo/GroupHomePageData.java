@@ -14,6 +14,7 @@ public class GroupHomePageData {
 	private Boolean showGridMap;
 	private Boolean showPartners;
 	private Boolean showDesc;
+	private Boolean showGbifOccurrences;
 	private String description;
 	private Stats stats;
 	private List<GroupGallerySlider> gallerySlider;
@@ -33,12 +34,13 @@ public class GroupHomePageData {
 	 * @param showGridMap
 	 * @param showPartners
 	 * @param showDesc
+	 * @param showGbifOccurrences
 	 * @param description
 	 * @param stats
 	 * @param groupedBySliderId
 	 */
 	public GroupHomePageData(Boolean showGallery, Boolean showStats, Boolean showRecentObservation, Boolean showGridMap,
-			Boolean showPartners, Boolean showDesc, String description, Stats stats,
+			Boolean showPartners, Boolean showDesc, Boolean showGbifOccurrences, String description, Stats stats,
 			List<GroupGallerySlider> gallerySlider, List<GroupGalleryConfig> miniGallery) {
 		super();
 		this.showGallery = showGallery;
@@ -47,6 +49,7 @@ public class GroupHomePageData {
 		this.showGridMap = showGridMap;
 		this.showPartners = showPartners;
 		this.showDesc = showDesc;
+		this.showGbifOccurrences = showGbifOccurrences;
 		this.description = description;
 		this.stats = stats;
 		this.gallerySlider = gallerySlider;
@@ -83,6 +86,14 @@ public class GroupHomePageData {
 
 	public void setShowGridMap(Boolean showGridMap) {
 		this.showGridMap = showGridMap;
+	}
+
+	public Boolean getShowGbifOccurrences() {
+		return showGbifOccurrences;
+	}
+
+	public void setShowGbifOccurrences(Boolean showGbifOccurrences) {
+		this.showGbifOccurrences = showGbifOccurrences;
 	}
 
 	public Boolean getShowPartners() {

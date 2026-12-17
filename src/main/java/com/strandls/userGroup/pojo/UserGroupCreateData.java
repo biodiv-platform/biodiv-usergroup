@@ -28,6 +28,7 @@ public class UserGroupCreateData {
 	private Boolean showRecentObservation;
 	private Boolean showGridMap;
 	private Boolean showPartners;
+	private Boolean showGbifOccurrences;
 	private String mediaToggle;
 	private String spatialData;
 
@@ -209,6 +210,14 @@ public class UserGroupCreateData {
 
 	public void setShowGridMap(Boolean showGridMap) {
 		this.showGridMap = showGridMap;
+	}
+
+	public Boolean getShowGbifOccurrences() {
+		return showGbifOccurrences;
+	}
+
+	public void setShowGbifOccurrences(Boolean showGbifOccurrences) {
+		this.showGbifOccurrences = showGbifOccurrences;
 	}
 
 	public Boolean getShowPartners() {

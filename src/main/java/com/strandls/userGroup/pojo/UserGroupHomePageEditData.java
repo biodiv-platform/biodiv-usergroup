@@ -14,6 +14,7 @@ public class UserGroupHomePageEditData {
 	private Boolean showGridMap;
 	private Boolean showPartners;
 	private Boolean showDesc;
+	private Boolean showGbifOccurrences;
 	private String description;
 	private List<GroupGallerySlider> gallerySlider;
 	private List<GroupGalleryConfig> miniGallery;
@@ -78,6 +79,14 @@ public class UserGroupHomePageEditData {
 
 	public void setShowGridMap(Boolean showGridMap) {
 		this.showGridMap = showGridMap;
+	}
+
+	public Boolean getShowGbifOccurrences() {
+		return showGbifOccurrences;
+	}
+
+	public void setShowGbifOccurrences(Boolean showGbifOccurrences) {
+		this.showGbifOccurrences = showGbifOccurrences;
 	}
 
 	public Boolean getShowPartners() {
